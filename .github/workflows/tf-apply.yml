@@ -19,6 +19,8 @@ jobs:
       run:
         working-directory: .
     steps:
+      - name: Get Refs
+        run: echo "${{ github.ref }}"
       - name: Checkout code
         uses: actions/checkout@v4
         with:
