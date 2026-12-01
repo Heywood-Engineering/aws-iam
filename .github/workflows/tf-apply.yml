@@ -30,8 +30,24 @@ jobs:
           role-to-assume: ${{ secrets.AWS_OIDC_ROLE_ARN }}
           aws-region: ${{vars.AWS_REGION}}
 
-      - name: Terraform apply
+      - name: Terraform Init
+        id: init
+        run: terraform init -input=false
+
+      - name: Terraform Plan
+        id: plan
+        run: terraform plan -no-color -out=.tfplan
+
+      - name: Await Manual Approval
+        if: steps.plan.outcome == 'success'
+        uses: trstringer/manual-approval@v1
+        with:
+          secret: ${{ github.TOKEN }}
+          approvers: peterheywood708
+          minimum-approvals: 1
+          issue-title: "Manual approval required for Terraform Apply"
+          issue-body: "Please approve or deny the deployment."
+
+      - name: Terraform Apply
         id: apply
-        uses: dflook/terraform-apply@v1
-        env:
-          TF_PLAN_COLLAPSE_LEVEL: 30
+        run: terraform apply -no-color -auto-approve .tfplan
