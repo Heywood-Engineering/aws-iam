@@ -57,3 +57,9 @@ jobs:
       - name: Terraform Plan
         id: plan
         run: terraform plan -no-color -out=.tfplan
+
+      - name: Post PR comment
+        uses: borchero/terraform-plan-comment@v2
+        with:
+          token: ${{ github.token }}
+          planfile: .tfplan
