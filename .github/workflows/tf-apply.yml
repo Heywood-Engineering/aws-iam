@@ -30,6 +30,9 @@ jobs:
           role-to-assume: ${{ secrets.AWS_OIDC_ROLE_ARN }}
           aws-region: ${{vars.AWS_REGION}}
 
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
+
       - name: Terraform Init
         id: init
         run: terraform init -input=false
