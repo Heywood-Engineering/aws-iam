@@ -7,6 +7,10 @@ on:
 permissions:
   id-token: write
   contents: read
+  actions: read
+  pull-requests: write
+  issues: write
+  checks: write
 
 jobs:
   tf-apply:
