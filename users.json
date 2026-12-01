@@ -1,0 +1,16 @@
+{
+  "users": [
+    {
+      "name": "user1",
+      "tenant": "police"
+    },
+    {
+      "name": "user2",
+      "tenant": "security"
+    },
+    {
+      "name": "user3",
+      "tenant": "security"
+    }
+  ]
+}
